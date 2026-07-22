@@ -8,6 +8,19 @@ const Getproduct=()=>{
     const [loading,setloading]=useState("")
     const[products,setproducts]=useState([])
     const[error,seterror]=useState([])
+    // state goes here 
+    const [search,setsearch]=useState("")
+    // add state 
+    const [visibleCount, setVisibleCount] = useState(8);
+    // state showing and hiding password
+    const [showPassword, setShowPassword] = useState(false);
+
+    // filter logins goes here 
+    const filtered_products=products.filter((item)=>
+    item.product_name.toLowerCase().includes(search.toLowerCase())||
+    item.product_description.toLowerCase().includes(search.toLowerCase())
+    );
+    
     // function to grtproducts 
     const getproducts = async ()=>{
         setloading("please wait...")
@@ -22,23 +35,38 @@ const Getproduct=()=>{
 
     }
 // call the function 
-useEffect(()=>{ getproducts()},[])
-
+useEffect(()=>{ getproducts()},[]);
 // log to see if we have products
 console.log (products);
 // image path 
 const imagepath="https://muchori.alwaysdata.net/static/images/"
-    return(
-<div className='row container-fluid'> 
+return(
+    <div className='row container-fluid'> 
     {/* carousel goes here  */}
     <Carousel/>
     <h1 className="text-danger text-center">available electronics</h1>
-    {/* map products  */}
-                {products.map(singleproduct=>(
-                    
-               
+    
+    <div className="row">
+        {/* searchbar goes here */}
+        <div className="row justify-content-center mt-3 mb-3">
+            <input type="search" className='form-control w-50' placeholder='search products' value={search} onChange={(e)=>setsearch(e.target.value)}
+            />
+        </div>
+    </div>
 
-    <div className="col-md-3 mb-3 justify-content-center">
+
+
+    
+
+    
+    {/* map products  */}
+                {filtered_products.slice(0,visibleCount).map(singleproduct=>(
+                    
+                    
+                    
+                    
+                    
+                    <div className="col-md-3 mb-3 justify-content-center">
         <div className="card shadow p-2">                                                                                                                                                                                                                                                                              
             {/* image goes here */}
             <img src={imagepath+singleproduct.product_photo}alt="" height={270} />
@@ -57,7 +85,17 @@ const imagepath="https://muchori.alwaysdata.net/static/images/"
 
     </div>
  ))}
-</div>
+ {/* loadmore button goes here  */}
+ {visibleCount < filtered_products.length && (
+    <div className="text-center mt-4">
+        <button className="btn btn-primary" onClick={() => setVisibleCount(visibleCount + 8)}>
+            Load More
+        </button>
+    </div>
+ )}
+ </div>
+
+ 
     )
        
     

@@ -11,6 +11,7 @@ const Signin=()=>{
     const[loading,setLoading]=useState("")
     const[succes,setSuccess]=useState("")
     const[error,seterror]=useState("")
+    const [showPassword, setShowPassword] = useState(false);
     // function of signin 
     const handlesubmit =async (e) =>{
         e.preventDefault()
@@ -46,7 +47,14 @@ const Signin=()=>{
             <h3 className='text-danger'>{error}</h3>
                 <form action="" onSubmit={handlesubmit}>
                     <input type="email" className="form-control" placeholder="📧Email" onChange={(e)=>setemail(e.target.value)} /> <br />
-                    <input type="password"className="form-control" placeholder="🔑Password"onChange={(e)=>setpassword(e.target.value)}/><br />
+                    {/* <input type="password"className="form-control" placeholder="🔑Password"onChange={(e)=>setpassword(e.target.value)}/><br /> */}
+                    <div className="input-group">
+                    <input type={showPassword? "text" : "password"} className="form-control" placeholder="🔑Enter password" onChange={(e)=>setpassword(e.target.value)}/>
+                    <span className="input-group-text"
+                        style={{ cursor: "pointer" }} onClick={() => setShowPassword(!showPassword)}>
+                        {showPassword ? "🙈" : "👁️"}
+                    </span>
+                </div> <br />
                     <button className="btn btn-primary w-100">signin</button>
                     <p>Don't have an account? <Link to="/signup">Sign up</Link></p>
                     

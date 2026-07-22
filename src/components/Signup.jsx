@@ -12,6 +12,8 @@ const Signup=()=>{
     const [loading,setLoading]=useState("")
     const [success,setSuccess]=useState("")
     const[error,seterror]=useState("")
+    // state for showing and hiding password 
+    const [showPassword, setShowPassword] = useState(false);
     // funcrion to signup 
     const handlesubmit= async (e) =>{
         e.preventDefault()
@@ -50,7 +52,14 @@ const Signup=()=>{
                 <input type="email" className="form-control" placeholder="📧Enter email" onChange={(e)=>setemail(e.target.value)}/> <br />
 
 
-                <input type="password" className="form-control" placeholder="🔑Enter password" onChange={(e)=>setpassword(e.target.value)}/> <br />
+                {/* <input type="password" className="form-control" placeholder="🔑Enter password" onChange={(e)=>setpassword(e.target.value)}/> <br /> */}
+                <div className="input-group">
+                    <input type={showPassword? "text" : "password"} className="form-control" placeholder="🔑Enter password" onChange={(e)=>setpassword(e.target.value)}/>
+                    <span className="input-group-text"
+                        style={{ cursor: "pointer" }} onClick={() => setShowPassword(!showPassword)}>
+                        {showPassword ? "🙈" : "👁️"}
+                    </span>
+                </div> <br />
 
                 <input type="text" className="form-control" placeholder="📱Enter phone" onChange={(e)=>setpassword(e.target.value)}/>
             <button className="btn btn-info w-100">Signup</button> <br />
