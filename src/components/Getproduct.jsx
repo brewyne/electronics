@@ -13,7 +13,6 @@ const Getproduct=()=>{
     // add state 
     const [visibleCount, setVisibleCount] = useState(8);
     // state showing and hiding password
-    const [showPassword, setShowPassword] = useState(false);
 
     // filter logins goes here 
     const filtered_products=products.filter((item)=>
@@ -45,6 +44,8 @@ return(
     {/* carousel goes here  */}
     <Carousel/>
     <h1 className="text-danger text-center">available electronics</h1>
+    <h3 className='text-warning'>{loading}</h3>
+    <h3 className='text-danger'>{error}</h3>
     
     <div className="row">
         {/* searchbar goes here */}
