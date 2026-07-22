@@ -61,7 +61,7 @@ const Signup=()=>{
                     </span>
                 </div> <br />
 
-                <input type="text" className="form-control" placeholder="📱Enter phone" onChange={(e)=>setpassword(e.target.value)}/>
+                <input type="text" className="form-control" placeholder="📱Enter phone" onChange={(e)=>setphone(e.target.value)}/>
             <button className="btn btn-info w-100">Signup</button> <br />
             </form> <br />
             <p>already have an account? <Link to="/signin">Signin</Link></p>
