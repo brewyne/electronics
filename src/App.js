@@ -9,6 +9,7 @@ import Signin from './components/Signin';
 import Signup from './components/Signup';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import Videos from './components/Videos';
 
 
 function App() {
@@ -37,6 +38,8 @@ function App() {
         <Route path='/mpesa' element={<Mpesapayment/>}/>
         <Route path='/' element={<Getproduct/>}/>
         <Route path='/addproduct' element={<Addproduct/>}/>
+        <Route path='/videos' element={<Videos/>}/>
+
 
       </Routes>
 
