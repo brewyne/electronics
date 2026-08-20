@@ -33,9 +33,9 @@ const handlesubmit=async (e)=>{
 
     return(
         <div className="row justify-content-center">
-<div className="col-md-6 card shadow">
+<div className="col-md-6 card shadow m-4 ml-2">
     {/* image goes here */}
-    <img src={imagepath+singleproduct.product_photo}alt="" height={500} />
+    <img src={imagepath+singleproduct.product_photo}alt="" height={500}  />
     <h5>{singleproduct.product_name}</h5>
     <p>{singleproduct.product_description}</p>
     <b className="text warning">ksh{singleproduct.PRODUCT_cost}</b> <br />

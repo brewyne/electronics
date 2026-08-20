@@ -17,7 +17,8 @@ const Carousel = () => {
                    <div class="carousel-inner">
                     {/* <!-- div with image 1 --> */}
                      <div class="carousel-item active" data-bs-slide="next">
-                        <img src="images/slide1.jpg" alt="slide1"/>
+                       <img src="images/slide3.jpg" alt="slide1"/>
+                        
                      </div>
                      {/* <!-- div with image 2 --> */}
                       <div class="carousel-item"><img src="images/slide2.jpg" alt="slide2"/></div>

@@ -12,13 +12,23 @@ const Getproduct=()=>{
     const [search,setsearch]=useState("")
     // add state 
     const [visibleCount, setVisibleCount] = useState(8);
-    // state showing and hiding password
+    const [category,setcategory]=useState("All")
+    // get categories from the products
+    const categories =[
+        "All",
+        ...new Set(products.map((item)=>item.product_category))
+    ];
 
     // filter logins goes here 
-    const filtered_products=products.filter((item)=>
-    item.product_name.toLowerCase().includes(search.toLowerCase())||
-    item.product_description.toLowerCase().includes(search.toLowerCase())
-    );
+    const filtered_products=products.filter((item)=>{
+        const matchessearch =
+            item.product_name.toLowerCase().includes(search.toLowerCase())||
+            item.product_description.toLowerCase().includes(search.toLowerCase())
+    ;
+    const matchesCategory =
+        category==="All" ||
+        item.product_category === category;
+    return matchessearch&&matchesCategory;});
     
     // function to grtproducts 
     const getproducts = async ()=>{
@@ -54,6 +64,20 @@ return(
             />
         </div>
     </div>
+    <div className="text-center mb-4">
+        {categories.map((ITEM)=> (
+            <button
+            key={ITEM} 
+            className='btn btn-outline-success me-2 mb-2'
+            onClick={()=> setcategory(ITEM)}
+            >
+                {ITEM}
+            </button>
+        ))}
+    </div>
+    <h5 className="text-center text-primary mb-4"> 
+        selected category:{category}
+    </h5>
 
 
 
